@@ -15,7 +15,7 @@ Each assignment is organized in its own Git branch. The `main` branch contains t
 | [`midterm`](https://github.com/anascoded/data-structures-algorithms/tree/midterm) | Snowfall, Pandemic, Symbol Puzzle Game |
 | [`assignment-5`](https://github.com/anascoded/data-structures-algorithms/tree/assignment-5) | Binary Search Tree, Morse Code, Longest Sequence |
 | [`assignment-6`](https://github.com/anascoded/data-structures-algorithms/tree/assignment-6)| Merge Sort, Heap, Running Median |
-| [`assignment-7`](https://github.com/anascoded/data-structures-algorithms/tree/assignment-7)| Merge Sort, Quick Sort and Insertion Sort, Radix Sort,  Stable Matching with the Gale-Shapley Algorithm|
+| [`assignment-7`](https://github.com/anascoded/data-structures-algorithms/tree/assignment-7)| Quick Sort and Insertion Sort, Radix Sort, Stable Matching (Gale-Shapley Algorithm) |
 | [`final`](https://github.com/anascoded/data-structures-algorithms/tree/final)| TBD
 
 > The branch list will be updated as new assignments are completed.
