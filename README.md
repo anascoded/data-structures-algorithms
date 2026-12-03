@@ -2,7 +2,7 @@
 
 ## Introduction
 
-This repository contains implementations for CS526 Homework Assignment 7. The problems in the assignment revolve around comparison-based sorting, non-comparison sorting, and stable matching. Problem 1 is the implementation of Merge Sort, Quick Sort, and Insertion Sort. Problem 2 involves the implementation of LSD radix sort utilizing a stable Counting Sort to sort the list on each pass per digit. Problem 3 asks the implementation of Gale-Shapley Algorithm to compute stable matching on $n$ men and $n$ women, with validation of the provided file.
+This repository contains implementations for CS526 Homework Assignment 7. The problems in the assignment revolve around comparison-based sorting, non-comparison sorting, and stable matching. Problem 1 is the implementation of Merge Sort, Quick Sort, and Insertion Sort. Problem 2 involves implementing LSD radix sort using a stable Counting Sort to sort the list on each pass per digit. Problem 3 asks for the implementation of Gale-Shapley Algorithm to compute stable matching on $n$ men and $n$ women, with validation of the provided file.
 
 ---
 
@@ -179,6 +179,7 @@ python3 gale_shapley.py problem3_res/marriage_hundred.txt
 ```bash
 python3 gale_shapley.py problem3_res/marriage_thousand.txt
 ```
+See `marriage_thousand_output.txt` for this command's output.
 
 ```bash
 python3 gale_shapley.py problem3_res/badInput.txt
