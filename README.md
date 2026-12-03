@@ -179,7 +179,7 @@ python3 gale_shapley.py problem3_res/marriage_hundred.txt
 ```bash
 python3 gale_shapley.py problem3_res/marriage_thousand.txt
 ```
-See `marriage_thousand_output.txt` for this command's output.
+See `problem3_res/marriage_thousand_output.txt` for this command's output.
 
 ```bash
 python3 gale_shapley.py problem3_res/badInput.txt
