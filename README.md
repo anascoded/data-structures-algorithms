@@ -2,7 +2,7 @@
 
 ## Introduction
 
-This repository contains implementations for CS526 Homework Assignment 7. The problems in the assignment revolve around comparison-based sorting, non-comparison sorting and stable matching. Problem 1 is the implementation of Merge Sort, Quick Sort and Insertion Sort. Problem 2 involves the implementation of LSD radix sort utilizing a stable Counting Sort to sort the list on each pass per digit. Problem 3 asks the implementation of Gale-Shapley Algorithm to compute stable matching on $n$ men and $n$ women, with validation of the provided file.
+This repository contains implementations for CS526 Homework Assignment 7. The problems in the assignment revolve around comparison-based sorting, non-comparison sorting, and stable matching. Problem 1 is the implementation of Merge Sort, Quick Sort, and Insertion Sort. Problem 2 involves the implementation of LSD radix sort utilizing a stable Counting Sort to sort the list on each pass per digit. Problem 3 asks the implementation of Gale-Shapley Algorithm to compute stable matching on $n$ men and $n$ women, with validation of the provided file.
 
 ---
 
@@ -15,7 +15,7 @@ All three programs share the same structure. `read_integers` reads one integer p
 **Merge Sort (`merge_sort.py`)**
 
 - **Central idea:** Sorting is easy when each half is already sorted, because two sorted lists can be merged in one linear pass. Merge sort keeps splitting the list in half until the pieces have one element (trivially sorted), then merges the pieces back together. To merge, it compares the front elements of the two sorted lists, moves the smaller one to the output, and repeats until one list is empty. The leftovers of the other list are appended as they are, since they are already sorted and all at least as large as what was output.
-- **Divide:** `merge_sort` returns a copy if the list has at most one element. Otherwise it splits the list at `mid = len(arr) // 2` and recursively sorts each half.
+- **Divide:** `merge_sort` returns a copy if the list has at most one element. Otherwise, it splits the list at `mid = len(arr) // 2` and recursively sorts each half.
 - **Combine:** `merge` walks two sorted lists with pointers `i` and `j`, always appending the smaller front element, then appends whatever remains of either list. The comparison `left[i] <= right[j]` takes from the left list on ties, which keeps the sort stable.
 - **Complexity:** $O(n \log n)$ time in the best, average, and worst cases, and $O(n)$ auxiliary space for the merged lists.
 
@@ -98,7 +98,7 @@ Any failure returns a descriptive error message, which `main` prints before exit
 
 - **Stability from Right-to-Left Traversal:** Radix sort only works because every digit pass is stable. Filling the output array from the right with cumulative counts guarantees that numbers with the same digit keep the order produced by the previous, less significant pass.
 - **Median-of-Three Pivoting:** Choosing the median of the first, middle, and last elements makes quick sort behave well on sorted and reverse-sorted data, which would otherwise trigger its $O(n^2)$ worst case with a fixed first or last pivot.
-- **Same Output, Different Costs:** The three Problem 1 sorts produce identical results but with different tradeoffs. Merge sort has guaranteed $O(n \log n)$ time at the cost of $O(n)$ extra space, quick sort is fast in practice but not stable, and insertion sort is simple and stable and very quick on nearly sorted data.
+- **Same Output, Different Costs:** The three Problem 1 sorts produce identical results but with different tradeoffs. Merge sort has guaranteed $O(n \log n)$ time at the cost of $O(n)$ extra space, quick sort is fast in practice but not stable, and insertion sort is simple, stable, and very quick on nearly sorted data.
 - **Constant-Time Preference Lookups:** Precomputing `women_rank` turns the question "does she prefer man A or man B?" from an $O(n)$ list scan into an $O(1)$ dictionary lookup, which is what keeps the whole algorithm at $O(n^2)$.
 - **Termination Without Index Errors:** Because every preference list is complete, a free man always has a woman left to propose to. The validation step is what guarantees this property before the algorithm runs.
 
@@ -111,39 +111,39 @@ Any failure returns a descriptive error message, which `main` prints before exit
 Each script takes one input file containing one non-negative integer per line:
 
 ```bash
-python3 merge_sort.py inputs/p1_small.txt
+python3 merge_sort.py problem1_res/small.txt
 ```
 
 ```bash
-python3 merge_sort.py inputs/p1_medium.txt
+python3 merge_sort.py problem1_res/medium.txt
 ```
 
 ```bash
-python3 merge_sort.py inputs/p1_large.txt
+python3 merge_sort.py problem1_res/large.txt
 ```
 
 ```bash
-python3 quick_sort.py inputs/p1_small.txt
+python3 quick_sort.py problem1_res/small.txt
 ```
 
 ```bash
-python3 quick_sort.py inputs/p1_medium.txt
+python3 quick_sort.py problem1_res/medium.txt
 ```
 
 ```bash
-python3 quick_sort.py inputs/p1_large.txt
+python3 quick_sort.py problem1_res/large.txt
 ```
 
 ```bash
-python3 insertion_sort.py inputs/p1_small.txt
+python3 insertion_sort.py problem1_res/small.txt
 ```
 
 ```bash
-python3 insertion_sort.py inputs/p1_medium.txt
+python3 insertion_sort.py problem1_res/medium.txt
 ```
 
 ```bash
-python3 insertion_sort.py inputs/p1_large.txt
+python3 insertion_sort.py problem1_res/large.txt
 ```
 
 ### Problem 2: Radix Sort
@@ -164,24 +164,22 @@ python3 radix_sort.py problem2_res/large.txt
 
 ### Problem 3: Stable Matching (Gale-Shapley Algorithm)
 
-Run the script with the input file as a command-line argument:
-
-The exact command is:
-
-```bash
-python3 gale_shapley.py <input_file>
-```
+Run the script against the test input files:
 
 For example:
 
 ```bash
-python3 gale_shapley.py problem3_res/input1.txt
+python3 gale_shapley.py problem3_res/marriage_ten.txt
 ```
 
 ```bash
-python3 gale_shapley.py problem3_res/input2.txt
+python3 gale_shapley.py problem3_res/marriage_hundred.txt
 ```
 
 ```bash
-python3 gale_shapley.py problem3_res/input3.txt
+python3 gale_shapley.py problem3_res/marriage_thousand.txt
+```
+
+```bash
+python3 gale_shapley.py problem3_res/badInput.txt
 ```
