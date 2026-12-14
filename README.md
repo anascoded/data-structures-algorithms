@@ -36,7 +36,7 @@ The program simulates cracks appearing in a dam over discrete time units and det
 
 - **Why this gives the least flooding:** At the end of every time unit, every remaining unfixed crack grows by `+1` regardless of which crack was fixed. That means all active cracks grow at the exact same rate of 1 unit per time step. Choosing the largest available crack removes the maximum possible amount of incoming water during the current step $t$, and also saves that same maximum amount on every future step until that crack would otherwise have been fixed. Fixing a smaller crack instead would let more water enter right now without reducing future growth any faster, so greedily picking the maximum size is always optimal.
 
-**Time optimizations for large input files (\~1,000,000 cracks):**
+**Time optimizations for large input files:**
 
 - **Offset-adjusted max-heap:** Updating the size of every unfixed crack in a list or heap by `+1` at the end of every time step would take $O(n)$ per step ($O(n^2)$ overall), which is too slow for `flood_8.txt`, `flood_9.txt`, and `flood_10.txt`. Instead, when a crack of `initial_size` arrives at `arrival_time`, we push `-(initial_size - arrival_time)` into Python's `heapq` min-heap (simulating a max-heap). At any later time $t$, that crack's actual current size is simply `(-stored_value) + t`. Since adding $t$ shifts every active crack by the exact same amount, the relative order in the heap never changes, and we never have to update existing heap entries.
 
