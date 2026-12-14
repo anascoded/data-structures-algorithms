@@ -10,7 +10,7 @@ This repository contains my solutions for the CS526 Final Exam. The three proble
 
 ### Problem 1: The Longest Ski Run
 
-The program reads an $m \times n$ grid of altitude values (from either a file argument or `stdin`) and prints the length of the longest strictly downhill path, measured in steps (number of cells visited minus one).
+The program reads an $m \times n$ grid of altitude values (from a file argument) and prints the length of the longest strictly downhill path, measured in steps (number of cells visited minus one).
 
 **Turning the mountain into a graph and processing order:**
 
