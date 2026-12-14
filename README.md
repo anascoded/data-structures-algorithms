@@ -20,7 +20,7 @@ The program reads an $m \times n$ grid of altitude values (from either a file ar
 
 - **Dynamic programming:** Let `dp[r][c]` be the longest ski run (in steps) starting at cell $(r, c)$. When we process cells from lowest altitude to highest, by the time we reach cell $(r, c)$, all of its strictly lower neighbors have already been processed and have their final `dp` values computed. We check all 8 neighbors $(nr, nc)$ that satisfy `grid[nr][nc] < grid[r][c]` and set:
 
-                              `dp[r][c] = max(dp[nr][nc] + 1) across all valid lower neighbors (nr, nc)`
+                              dp[r][c] = max(dp[nr][nc] + 1) across all valid lower neighbors (nr, nc)
 
   If a cell has no lower neighbors (like a local minimum or a flat grid), `dp[r][c]` stays `0`. The final answer is the maximum value across the entire `dp` table.
 
