@@ -14,9 +14,9 @@ The program reads an $m \times n$ grid of altitude values (from either a file ar
 
 **Turning the mountain into a graph and processing order:**
 
-- **Graph representation:** Every cell $(r, c)$ in the grid can be treated as a vertex in a graph. Since you can only ski from a cell to one of its 8 adjacent neighbors (horizontal, vertical, or diagonal) if that neighbor has a strictly lower altitude, every valid move corresponds to a directed edge from a higher cell to a lower cell. Because altitudes must strictly decrease along every edge, it is impossible to ever loop back to an already-visited cell, which makes the entire mountain a Directed Acyclic Graph (DAG).
+- **Graph representation:** Every cell $(r, c)$ in the grid can be treated as a vertex in a graph. Since you can only ski from a cell to one of its 8 adjacent neighbors (horizontal, vertical, or diagonal) if that neighbor has a strictly lower altitude, every valid move corresponds to a directed edge from a higher cell to a lower cell. Because altitudes must strictly decrease along every edge, it is impossible to ever loop back to an already-visited cell, which makes the entire mountain a directed acyclic graph.
 
-- **Processing order:** Because the graph is a DAG, we can use dynamic programming once the vertices are in topological order. Instead of building an adjacency list and running a separate topological sort, we can simply collect all $m \times n$ cells as `(altitude, row, col)` tuples and sort them in **ascending order of altitude** (from lowest to highest).
+- **Order of processing:** Because the graph is directed acyclic, we can use dynamic programming once the vertices are in topological order. Instead of building an adjacency list and running a separate topological sort, we can simply collect all $m \times n$ cells as `(altitude, row, col)` tuples and sort them in **ascending order of altitude** (from lowest to highest).
 
 - **Dynamic programming:** Let `dp[r][c]` be the longest ski run (in steps) starting at cell $(r, c)$. When we process cells from lowest altitude to highest, by the time we reach cell $(r, c)$, all of its strictly lower neighbors have already been processed and have their final `dp` values computed. We check all 8 neighbors $(nr, nc)$ that satisfy `grid[nr][nc] < grid[r][c]` and set:
 
@@ -38,11 +38,11 @@ The program simulates cracks appearing in a dam over discrete time units and det
 
 **Time optimizations for large input files (\~1,000,000 cracks):**
 
-- **Offset-adjusted max-heap:** Updating the size of every unfixed crack in a list or heap by `+1` at the end of every time step would take $O(n)$ per step ($O(n^2)$ overall), which is too slow for `flood_8.txt`, `flood_9.txt`, and `flood_10.txt`. Instead, when a crack of `initial_size` arrives at `arrival_time`, we push `-(initial_size - arrival_time)` into Python's `heapq` min-heap (simulating a max-heap). At any later time $t$, that crack's actual current size is simply `(-stored_value) + t`. Since adding $t$ shifts every active crack by the exact same amount, the relative order in the heap never changes and we never have to update existing heap entries.
+- **Offset-adjusted max-heap:** Updating the size of every unfixed crack in a list or heap by `+1` at the end of every time step would take $O(n)$ per step ($O(n^2)$ overall), which is too slow for `flood_8.txt`, `flood_9.txt`, and `flood_10.txt`. Instead, when a crack of `initial_size` arrives at `arrival_time`, we push `-(initial_size - arrival_time)` into Python's `heapq` min-heap (simulating a max-heap). At any later time $t$, that crack's actual current size is simply `(-stored_value) + t`. Since adding $t$ shifts every active crack by the exact same amount, the relative order in the heap never changes, and we never have to update existing heap entries.
 
 - **Running sum (`active_sum`):** Rather than summing all unfixed cracks from scratch each step, we maintain `active_sum`—the total water flow of all currently active cracks. We add `initial_size` when a crack arrives, subtract `largest_size` when one is fixed, and add `len(heap)` at the end of the step to account for all remaining cracks growing by `1`.
 
-- **Skipping idle time gaps:** When the heap is empty (no unfixed cracks remain) and the next crack in the input does not arrive until some future time `next_t > t`, we don't step through the empty time units one by one. Instead, we jump straight to `t = next_t` and subtract `gap * drain` from the water level (clamped at `0`) in $O(1)$ time.
+- **Skipping idle time gaps:** When the heap is empty (no unfixed cracks remain), and the next crack in the input does not arrive until some future time `next_t > t`, we don't step through the empty time units one by one. Instead, we jump straight to `t = next_t` and subtract `gap * drain` from the water level (clamped at `0`) in $O(1)$ time.
 
 - **Complexity:** Each of the $n$ cracks is pushed and popped from the heap at most once, so the entire simulation runs in $O(n \log n)$ time and $O(n)$ space.
 
@@ -60,13 +60,13 @@ The program reads the park site names and potential trails with their costs, and
 
 **Heart of the algorithm (`kruskal_mst`):**
 
-- If there is 0 or 1 site, no trails are needed and the total cost is `0`.
+- If there is 0 or 1 site, no trails are needed, and the total cost is `0`.
 
 - All candidate trails are sorted in non-decreasing order of cost using Python's built-in `sorted()`. Because Timsort is stable, trails with equal cost stay in the exact order they appeared in the input file.
 
 - We iterate through the sorted trails and call `uf.union(u, v)` on each one. Whenever it returns `True`, we record the trail and add its cost to `total_cost`.
 
-- As soon as `len(chosen) == num_sites - 1`, all sites are connected into a single spanning tree and the loop terminates early. If the loop finishes with fewer than `num_sites - 1` trails, the park cannot be fully connected and the program prints `Cannot connect all sites`.
+- As soon as `len(chosen) == num_sites - 1`, all sites are connected into a single spanning tree, and the loop terminates early. If the loop finishes with fewer than `num_sites - 1` trails, the park cannot be fully connected and the program prints `Cannot connect all sites`.
 
 - **Complexity:** Sorting $E$ trails takes $O(E \log E)$ time, and the union-find operations take $O(E \alpha(V))$ time, giving $O(E \log E)$ overall runtime.
 
