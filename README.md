@@ -206,4 +206,4 @@ park.py < problem3_res/park_input7.txt
 park.py < problem3_res/park_input8.txt
 ```
 
-Note: I couldn't download some of the test files from Blackboard like `flood_8.txt` and `ski_input8.txt`, so I didn't test those ones.
+Note: I couldn't download some test files from **Blackboard**, like `flood_8.txt` and `ski_input8.txt`, so I didn't test those ones.
