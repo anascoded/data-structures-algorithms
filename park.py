@@ -23,7 +23,7 @@ class UnionFind:
         root_x = self.find(x)
         root_y = self.find(y)
         if root_x == root_y:
-            return False  # Already connected; adding this edge would create a cycle
+            return False  # Already connected
 
         # If the ranks are different, attach the smaller tree under the larger one
         if self.rank[root_x] < self.rank[root_y]:
@@ -54,8 +54,7 @@ def kruskal_mst(sites, trails):
 
     uf = UnionFind(sites)
 
-    # Python's sorted() uses Timsort, which is guaranteed stable:
-    # trails with equal cost remain in their exact input order.
+    # Trails with equal cost remain in their exact input order.
     sorted_trails = sorted(trails, key=lambda edge: edge[2])
 
     chosen = []
